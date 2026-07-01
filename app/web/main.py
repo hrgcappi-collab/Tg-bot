@@ -21,6 +21,7 @@ from fastapi.templating import Jinja2Templates
 
 from app.config import settings
 from app.db.models import TelegramUser
+from app.services.iiko import get_iiko_client
 from app.web.auth import router as auth_router
 from app.web.dependencies import get_current_user
 
@@ -57,9 +58,24 @@ def create_app() -> FastAPI:
                     "error": None,
                 },
             )
+
+        # Джерело правди — iiko: бонуси й замовлення читаємо, нічого не рахуємо.
+        bonus_balance: int | None = None
+        orders = []
+        if user.is_linked:
+            iiko = get_iiko_client()
+            bonus_balance = await iiko.get_bonus_balance(user.iiko_customer_id)
+            orders = await iiko.get_orders(user.iiko_customer_id, limit=5)
+
         return templates.TemplateResponse(
             "cabinet.html",
-            {"request": request, "user": user, "site_url": settings.site_url},
+            {
+                "request": request,
+                "user": user,
+                "site_url": settings.site_url,
+                "bonus_balance": bonus_balance,
+                "orders": orders,
+            },
         )
 
     @app.get("/healthz", include_in_schema=False)

@@ -9,10 +9,29 @@
       {% if user.phone %}
         <li><span>Телефон</span><b>••• {{ user.phone[-4:] }}</b></li>
       {% endif %}
-      <li><span>Бонуси</span><b>завантажуються з iiko</b></li>
+      <li><span>Бонуси</span><b>{{ bonus_balance }} 🎁</b></li>
     </ul>
-    <p class="hint">Історія замовлень і точний баланс бонусів — джерело правди iiko/Syrve.
-    Тут зʼявляться після інтеграції (наступний крок Фази 2).</p>
+
+    <h2>Останні замовлення</h2>
+    {% if orders %}
+      <ul class="orders">
+        {% for o in orders %}
+          <li>
+            <div class="order-top">
+              <b>{{ o.date.strftime('%d.%m.%Y') }}</b>
+              <span class="order-total">{{ '%.0f'|format(o.total) }} грн</span>
+            </div>
+            <div class="order-items">{{ o.items|join(', ') if o.items else '—' }}</div>
+            <div class="order-status">{{ o.status }}</div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="hint">У вас поки немає замовлень. Перше — на <a href="https://cappi.ua">cappi.ua</a> 😉</p>
+    {% endif %}
+
+    <p class="hint">Бонусами можна оплачувати частину замовлення на cappi.ua.
+    Нагадуємо: бонуси згорають через 90 днів після нарахування.</p>
   {% else %}
     <p class="lead">Ви увійшли через Телеграм, але акаунт ще не привʼязано до бази Каппі.</p>
     <p class="hint">Зробіть перше замовлення на <a href="https://cappi.ua">cappi.ua</a> —

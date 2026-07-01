@@ -59,6 +59,20 @@ h1 { font-size: 24px; margin: 0 0 8px; }
 }
 .facts li span { color: var(--muted); }
 
+h2 { font-size: 17px; margin: 22px 0 10px; text-align: left; }
+
+.orders { list-style: none; padding: 0; margin: 0; text-align: left; }
+.orders li {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.order-top { display: flex; justify-content: space-between; }
+.order-total { color: var(--accent); font-weight: 600; }
+.order-items { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.order-status { font-size: 13px; margin-top: 6px; color: #8fd694; }
+
 .btn {
   display: inline-block;
   margin-top: 22px;
