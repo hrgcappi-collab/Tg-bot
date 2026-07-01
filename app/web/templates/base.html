@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Каппі — Кабінет клієнта{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="card">
+      <div class="brand">🍣 Каппі</div>
+      {% block content %}{% endblock %}
+    </div>
+    <footer class="foot">© Каппі · <a href="https://cappi.ua">cappi.ua</a></footer>
+  </main>
+</body>
+</html>

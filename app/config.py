@@ -27,6 +27,24 @@ class Settings(BaseSettings):
     # Розсилки: ліміт Telegram на масову відправку (повідомлень/сек)
     broadcast_rate_limit: int = 25
 
+    # --- Фаза 2: Логін на сайті (Telegram Login на cappi.ua) ---
+    # Секрет для підпису сесійних JWT-кук. ОБОВʼЯЗКОВО змініть на проді.
+    jwt_secret_key: str = "change-me-in-production"
+    # @username бота без «@» — потрібен для Telegram Login Widget.
+    bot_username: str = ""
+    # Публічний домен сайту (той, що вказано боту в BotFather).
+    site_url: str = "http://127.0.0.1:8000"
+    # Імʼя сесійної куки.
+    auth_cookie_name: str = "cappi-auth"
+    # Термін життя сесії (годин). 720 = 30 днів.
+    auth_ttl_hours: int = 720
+    # Максимальний вік підпису Telegram (сек) — захист від повторного використання.
+    auth_max_age_seconds: int = 86400
+    # Secure-прапорець куки. True — лише через HTTPS (увімкнути на проді).
+    cookie_secure: bool = False
+    # Пускати на сайт лише клієнтів, уже відомих боту (аналог білого списку).
+    site_require_known_user: bool = True
+
     @property
     def iiko_enabled(self) -> bool:
         """Чи налаштована реальна iiko-інтеграція."""

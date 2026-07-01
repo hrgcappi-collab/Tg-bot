@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Мій кабінет — Каппі{% endblock %}
+{% block content %}
+  <h1>Вітаємо в кабінеті!</h1>
+
+  {% if user.is_linked %}
+    <p class="lead">Ваш акаунт привʼязано до бази Каппі. ✅</p>
+    <ul class="facts">
+      {% if user.phone %}
+        <li><span>Телефон</span><b>••• {{ user.phone[-4:] }}</b></li>
+      {% endif %}
+      <li><span>Бонуси</span><b>завантажуються з iiko</b></li>
+    </ul>
+    <p class="hint">Історія замовлень і точний баланс бонусів — джерело правди iiko/Syrve.
+    Тут зʼявляться після інтеграції (наступний крок Фази 2).</p>
+  {% else %}
+    <p class="lead">Ви увійшли через Телеграм, але акаунт ще не привʼязано до бази Каппі.</p>
+    <p class="hint">Зробіть перше замовлення на <a href="https://cappi.ua">cappi.ua</a> —
+    і кабінет активується автоматично.</p>
+  {% endif %}
+
+  <a class="btn" href="/auth/logout">Вийти</a>
+{% endblock %}
